@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Create your resume with AI and export instantly." />
+  <title>Create Resume — ResuMind AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='24' fill='%23112B3C'/%3E%3Cpath d='M32 80c0-20 16-36 36-36h10v-6H68c-23 0-42 19-42 42v8h6v-8z' fill='%23A7FFEB'/%3E%3Cpath d='M44 88c0-14 12-26 26-26h14v-6H70c-17 0-32 15-32 32v10h6V88z' fill='%235EEAD4'/%3E%3Cpath d='M60 96c0-9 7-16 16-16h22v-8H76c-13 0-24 11-24 24v12h8V96z' fill='%2322D3EE'/%3E%3C/svg%3E" />
+</head>
+<body class="light">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand" aria-label="ResuMind AI home">
+        <span class="logo">🧠</span>
+        <span class="brand-text">ResuMind AI</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <ul id="site-menu" class="menu">
+          <li><a href="/">Home</a></li>
+          <li><a href="/create">Create</a></li>
+        </ul>
+      </nav>
+      <div class="header-ctas">
+        <a class="btn btn-primary" href="/create">Build now</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="builder">
+      <div class="container builder-grid">
+        <aside class="builder-form">
+          <h1>Create your resume</h1>
+          <p class="muted">Paste your resume text below to generate a preview.</p>
+          <form id="resume-form">
+            <div class="field">
+              <label for="resumeText">Resume Information</label>
+              <textarea id="resumeText" name="resumeText" rows="20" placeholder="Paste your resume text here...">{{ email }}</textarea>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn btn-outline" id="btn-clear">Clear</button>
+              <button type="submit" class="btn btn-primary">Generate Preview</button>
+            </div>
+          </form>
+        </aside>
+
+        <section class="builder-preview">
+          <div class="resume-page-wrapper">
+            <div class="resume-page">
+              <div class="resume-sidebar">
+                <div class="contact-info">
+                  <p><span class="icon">✉</span> <span data-bind="email">cath@novoresume.com</span></p>
+                  <p><span class="icon">✆</span> <span data-bind="phone">123 444 5555</span></p>
+                  <p><span class="icon">⌂</span> <span data-bind="location">Montreal, Canada</span></p>
+                  <p><span class="icon">🔗</span> <a href="#" data-bind="website">cath-barnett.com</a></p>
+                  <p><span class="icon">in</span> <a href="#" data-bind="linkedin">linkedin.com/in/c.barnett</a></p>
+                </div>
+                <div class="skills-section">
+                  <h2>HARD SKILLS</h2>
+                  <ul id="hardSkills-list"><li>Character-based VFX</li><li>3D Modeling</li></ul>
+                </div>
+                <div class="skills-section">
+                  <h2>SOFT SKILLS</h2>
+                  <ul id="softSkills-list"><li>Attention to Detail</li><li>Communication</li></ul>
+                </div>
+                <div class="languages-section">
+                  <h2>LANGUAGES</h2>
+                  <ul id="languages-list"><li>English: Native or Bilingual Proficiency</li><li>French: Full Professional Proficiency</li></ul>
+                </div>
+              </div>
+              <div class="resume-main">
+                <h1 data-bind="fullName">Catherine Barnett</h1>
+                <h2 data-bind="title">3D Character Animator</h2>
+                <p class="summary" data-bind="summary">Hard-working animator with 3+ years of professional experience in 3D modeling, looking for a place to thrive at Cool Story Game Studios. Deep knowledge of 3D, texturing, skinning, and rendering. Successful background in creating action-packed scenes through rigging and skeletal animation. Proficient user of Blender, Adobe After Effects, Photoshop, and Unreal Engine.</p>
+
+                <div class="section">
+                  <h3>WORK EXPERIENCE</h3>
+                  <div id="exp-container">
+                    <!-- Work experience items will be dynamically inserted here -->
+                  </div>
+                </div>
+
+                <div class="section">
+                  <h3>CERTIFICATES</h3>
+                  <ul id="certificates-list">
+                    <li>Kawaii Character Creation in 3D with Blender - Domestika.com - 2023</li>
+                    <li>Modeling 3D Cartoon Characters - Udemy.com - 2023</li>
+                  </ul>
+                </div>
+
+                <div class="section">
+                  <h3>EDUCATION</h3>
+                  <ul id="education-list">
+                    <li>BFA in Animation - New York University - 2018-2021</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</body>
+</html> 
